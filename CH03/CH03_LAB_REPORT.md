@@ -1,10 +1,6 @@
 # Lab Report — Chapter 3: Recursion
 
-*Complete both sections and commit this file with your code.*
-
 ## Test Results
-
-*Paste your output, including part of the call-stack trace.*
 
 ```
 === Searching for notes.txt ===
