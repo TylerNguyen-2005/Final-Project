@@ -48,15 +48,18 @@ def find_file(structure, target_name, current_path="", depth=0):
 
     Parallels the book's look_for_key() example.
     """
+    # Build the path to this node so far (used for tracing and results)
     new_path = current_path + "/" + structure["name"]
     trace_enter(new_path, depth)
 
+    # BASE CASE #1: a plain file
     if structure["type"] == "file":
         if structure["name"] == target_name:
             trace_exit(new_path + " (FOUND!)", depth)
             return new_path
         trace_exit(new_path, depth)
 
+    # RECURSIVE CASE: a folder with contents to search
     if structure["type"] == "folder":
         for item in structure["contents"]:
             result = find_file(item, target_name, new_path, depth + 1)
@@ -64,6 +67,7 @@ def find_file(structure, target_name, current_path="", depth=0):
                 trace_exit(new_path, depth)
                 return result
 
+    # BASE CASE #2: searched every item, nothing matched
         trace_exit(new_path, depth)
 
     trace_exit(new_path, depth)
@@ -81,11 +85,13 @@ def count_files(structure, depth=0):
     """
 
     trace_enter(structure["name"], depth)
-    
+
+    # BASE CASE: a plain file always counts as exactly one file
     if structure["type"] == "file":
         trace_exit(structure["name"], depth)
         return 1
 
+    # RECURSIVE CASE: sum the counts of everything inside the folder
     if structure["type"] == "folder":
         total = 0
         for item in structure["contents"]:
@@ -105,10 +111,12 @@ def total_size(structure, depth=0):
 
     trace_enter(structure["name"], depth)
 
+    # BASE CASE: a plain file contributes its own size
     if structure["type"] == "file":
         trace_exit(structure["name"], depth)
         return structure["size"]
 
+    # RECURSIVE CASE: accumulate the sizes of everything inside
     if structure["type"] == "folder":
         running_total = 0
         for item in structure["contents"]:
@@ -133,9 +141,11 @@ def print_tree_with_depth(structure, depth=0):
     """
     print("  " * depth + structure["name"])
 
+    # BASE CASE: a file has no children to recurse into
     if structure["type"] == "file":
         return
 
+    # RECURSIVE CASE: print each child one level deeper
     if structure["type"] == "folder":
         for item in structure["contents"]:
             print_tree_with_depth(item, depth + 1)
