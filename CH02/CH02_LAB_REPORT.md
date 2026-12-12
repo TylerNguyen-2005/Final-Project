@@ -1,10 +1,6 @@
 # Lab Report — Chapter 2: Selection Sort
 
-*Complete both sections and commit this file with your code.*
-
 ## Test Results
-
-*Paste your sorted lists and your ranked artist output.*
 
 ```
 3
