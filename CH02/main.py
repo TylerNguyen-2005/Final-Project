@@ -5,9 +5,11 @@ Reference: Grokking Algorithms, Chapter 2 -- Selection Sort
 """
 
 def find_smallest(arr):
+    # Assume the first element is the smallest to start
     smallest_value = arr[0]
     smallest_index = 0
 
+    # Loop over the rest of the list, looking for a smaller value
     for i in range(1, len(arr)):
         if arr[i] < smallest_value:
             smallest_value = arr[i]
@@ -17,9 +19,13 @@ def find_smallest(arr):
 
 
 def selection_sort(arr):
+    # Make a copy so we do not mutate the caller's list
     arr_copy = arr[:]
+    
+    # This will hold the sorted elements
     result = []
-  
+
+    # Keep pulling out the smallest remaining element until none are left
     while arr_copy:
         smallest_index = find_smallest(arr_copy)
         smallest_value = arr_copy.pop(smallest_index)
