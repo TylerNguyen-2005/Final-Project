@@ -3,14 +3,27 @@
 ## Test Results
 
 ```
+Part 1: Divide & Conquer warm-ups
+recursive_sum: 52
+recursive_count: 12
+recursive_max: 10
+binary_search_recursive (target=8): 9
+binary_search_recursive (target=99): -1
+
+Part 2: Quicksort
+first pivot: [-3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+random pivot: [-3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+middle pivot: [-3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+Part 3: Benchmark
 shape             strategy    result            
 ------------------------------------------------
-unsorted          first       0.001010 s        
-unsorted          random      0.001152 s        
+unsorted          first       0.000993 s        
+unsorted          random      0.001224 s        
 sorted            first       RecursionError    
-sorted            random      0.001097 s        
+sorted            random      0.001087 s        
 reverse sorted    first       RecursionError    
-reverse sorted    random      0.001063 s        
+reverse sorted    random      0.001067 s        
 ```
 
 ## Reflection Questions
