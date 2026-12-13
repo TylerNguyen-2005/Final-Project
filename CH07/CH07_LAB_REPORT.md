@@ -1,7 +1,5 @@
 # Lab Report — Chapter 7: Trees and Huffman Coding
 
-*Complete both sections and commit this file with your code.*
-
 ## Test Results
 
 ```
