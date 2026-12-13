@@ -86,7 +86,6 @@ def build_path(parents, start, finish):
     path.reverse()
     return path
 
-# Book's warm-up graph: Start / A / B / Finish (dict-of-dicts)
 book_graph = {}
 book_graph["start"] = {"a": 6, "b": 2}
 book_graph["a"] = {"finish": 1}
@@ -123,7 +122,6 @@ def bfs_shortest_path(graph, start, finish):
     return path
 
 
-# Unweighted version (dict-of-lists) -- same map, ignoring travel time.
 sf_unweighted = {
     "twin_peaks": ["a", "c"],
     "a": ["b"],
@@ -134,9 +132,6 @@ sf_unweighted = {
     "golden_gate": [],
 }
 
-# Weighted version (dict-of-dicts) -- edge weights are travel time.
-# The 3-segment route (twin_peaks -> a -> b -> golden_gate) is SLOWER
-# than the 4-segment route (twin_peaks -> c -> d -> e -> golden_gate).
 sf_weighted = {
     "twin_peaks": {"a": 10, "c": 3},
     "a": {"b": 10},
@@ -219,7 +214,6 @@ def main():
     # Mark a as processed (finalized with shortest distance = 2)
 
     # Pick finish (distance 6) and finish.
-
 
     # The cost on an edge comes from a mathematical function that compresses real-world constraints into a single number.
     # Since the routing algorithm only minimizes the sum of the numbers, you cannot alter the route's real world
